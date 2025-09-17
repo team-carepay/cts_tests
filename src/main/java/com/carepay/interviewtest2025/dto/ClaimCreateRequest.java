@@ -3,22 +3,20 @@ package com.carepay.interviewtest2025.dto;
 import com.carepay.interviewtest2025.model.ClaimStatus;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
+import lombok.Data;
 
 import java.util.ArrayList;
 import java.util.List;
 
-@NoArgsConstructor
-@Getter
+@Data
 public class ClaimCreateRequest {
-    @NotBlank
+    @NotBlank(message = "Policy number is required")
     private String policyNumber;
 
-    @NotBlank
-    private String patientName;
-    private final ClaimStatus status = ClaimStatus.OPEN;
+    @NotBlank(message = "Claimant name is required")
+    private String claimantName;
 
+    private ClaimStatus status = ClaimStatus.OPEN;
 
     @Valid
     private List<ClaimItemCreateRequest> items = new ArrayList<>();

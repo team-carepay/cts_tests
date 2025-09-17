@@ -1,20 +1,13 @@
 package com.carepay.interviewtest2025.web;
 
-import com.carepay.interviewtest2025.dto.ClaimCreateRequest;
-import com.carepay.interviewtest2025.dto.ClaimItemCreateRequest;
-import com.carepay.interviewtest2025.dto.ClaimItemResponse;
-import com.carepay.interviewtest2025.dto.ClaimResponse;
+import com.carepay.interviewtest2025.dto.*;
+import com.carepay.interviewtest2025.exceptions.ClaimNotFoundException;
 import com.carepay.interviewtest2025.service.ClaimService;
 import jakarta.validation.Valid;
 import org.apache.commons.lang3.NotImplementedException;
 import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseStatus;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/claims")
@@ -34,11 +27,19 @@ public class ClaimController {
     @PostMapping("/{id}/items")
     @ResponseStatus(HttpStatus.CREATED)
     public ClaimItemResponse addItem(@PathVariable Long id, @Valid @RequestBody ClaimItemCreateRequest request) {
-        throw new NotImplementedException();
+        return claimService.addItemToClaim(id, request);
     }
 
     @GetMapping("/{id}")
     public ClaimResponse getClaim(@PathVariable Long id) {
         return claimService.getClaim(id);
+    }
+
+
+    @ExceptionHandler(ClaimNotFoundException.class)
+    public ResponseEntity<ErrorDto> handleClaimNotFoundException(ClaimNotFoundException exception) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(
+                new ErrorDto(exception.getMessage())
+        );
     }
 }
