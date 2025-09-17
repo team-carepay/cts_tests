@@ -50,6 +50,27 @@ public ClaimService(ClaimRepository claimRepository, ClaimItemRepository itemRep
         return toResponse(saved);
     }
 
+    @Transactional
+    public ClaimItemResponse addItemToClaim(Long claimId, ClaimItemCreateRequest request) {
+        Claim claim = claimRepository.findById(claimId)
+                .orElseThrow(() -> new ClaimNotFoundException("Claim with ID: " + claimId + " not found"));
+
+        ClaimItem claimItem = new ClaimItem();
+        claimItem.setDescription(request.getDescription());
+        claimItem.setAmount(request.getAmount());
+        claimItem.setStatus(request.getStatus());
+        claimItem.setClaim(claim);
+
+        itemRepository.save(claimItem);
+
+        return new ClaimItemResponse(
+                claimItem.getId(),
+                claimItem.getDescription(),
+                claimItem.getAmount(),
+                claimItem.getStatus()
+        );
+    }
+
     public ClaimResponse getClaim (Long id){
         Claim claim = claimRepository.findById(id)
                 .orElseThrow(() -> new ClaimNotFoundException("Claim with ID: " + id + " not found"));

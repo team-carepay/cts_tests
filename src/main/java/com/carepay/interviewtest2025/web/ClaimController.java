@@ -27,7 +27,7 @@ public class ClaimController {
     @PostMapping("/{id}/items")
     @ResponseStatus(HttpStatus.CREATED)
     public ClaimItemResponse addItem(@PathVariable Long id, @Valid @RequestBody ClaimItemCreateRequest request) {
-        throw new NotImplementedException();
+        return claimService.addItemToClaim(id, request);
     }
 
     @GetMapping("/{id}")
