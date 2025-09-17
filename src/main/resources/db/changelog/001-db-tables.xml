@@ -4,6 +4,44 @@
                    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
                    https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
 
-    <changeSet id="001-db-tables" author="admin">
+    <!-- Create Claim Table -->
+    <changeSet id="001-create-claim-table" author="admin">
+        <createTable tableName="claim">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="policy_number" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="claimant_name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="status" type="VARCHAR(50)" defaultValue="OPEN"/>
+            <column name="created_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP"/>
+            <column name="updated_at" type="TIMESTAMP"/>
+        </createTable>
+    </changeSet>
+
+
+    <!-- Create ClaimItem Table -->
+    <changeSet id="002-create-claim-item-table" author="admin">
+        <createTable tableName="claim_items">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="claim_id" type="BIGINT">
+                <constraints nullable="false" foreignKeyName="fk_claimitem_claim"
+                             referencedTableName="claim" referencedColumnNames="id"/>
+            </column>
+            <column name="description" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="amount" type="DECIMAL(10,2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="status" type="VARCHAR(50)" defaultValue="PENDING"/>
+            <column name="created_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP"/>
+            <column name="updated_at" type="TIMESTAMP"/>
+        </createTable>
     </changeSet>
 </databaseChangeLog>

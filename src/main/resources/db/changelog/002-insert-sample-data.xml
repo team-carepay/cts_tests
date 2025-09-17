@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                   https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="003-insert-sample-data" author="admin">
+
+        <!-- Insert a sample claim -->
+        <insert tableName="claim">
+            <column name="id" valueNumeric="1"/>
+            <column name="policy_number" value="POL-123"/>
+            <column name="claimant_name" value="Onyango Dickens"/>
+            <column name="status" value="OPEN"/>
+            <column name="created_at" valueDate="2025-09-16T00:00:00"/>
+        </insert>
+
+        <!-- Insert claim items for claim 1 -->
+        <insert tableName="claim_items">
+            <column name="id" valueNumeric="1"/>
+            <column name="claim_id" valueNumeric="1"/>
+            <column name="description" value="General consultation"/>
+            <column name="amount" valueNumeric="50.00"/>
+            <column name="status" value="PENDING"/>
+            <column name="created_at" valueDate="2025-09-16T00:00:00"/>
+        </insert>
+
+        <insert tableName="claim_items">
+            <column name="id" valueNumeric="2"/>
+            <column name="claim_id" valueNumeric="1"/>
+            <column name="description" value="Blood test"/>
+            <column name="amount" valueNumeric="30.00"/>
+            <column name="status" value="APPROVED"/>
+            <column name="created_at" valueDate="2025-09-16T00:00:00"/>
+        </insert>
+
+        <insert tableName="claim_items">
+            <column name="id" valueNumeric="3"/>
+            <column name="claim_id" valueNumeric="1"/>
+            <column name="description" value="X-ray imaging"/>
+            <column name="amount" valueNumeric="100.00"/>
+            <column name="status" value="PENDING"/>
+            <column name="created_at" valueDate="2025-09-16T00:00:00"/>
+        </insert>
+
+    </changeSet>
+
+</databaseChangeLog>

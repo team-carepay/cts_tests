@@ -4,6 +4,7 @@ import com.carepay.interviewtest2025.dto.ClaimCreateRequest;
 import com.carepay.interviewtest2025.dto.ClaimItemCreateRequest;
 import com.carepay.interviewtest2025.dto.ClaimItemResponse;
 import com.carepay.interviewtest2025.dto.ClaimResponse;
+import com.carepay.interviewtest2025.exceptions.ClaimNotFoundException;
 import com.carepay.interviewtest2025.model.Claim;
 import com.carepay.interviewtest2025.model.ClaimItem;
 import com.carepay.interviewtest2025.repository.ClaimItemRepository;
@@ -30,7 +31,7 @@ public ClaimService(ClaimRepository claimRepository, ClaimItemRepository itemRep
     public ClaimResponse createClaim (ClaimCreateRequest req){
         Claim claim = new Claim();
         claim.setPolicyNumber(req.getPolicyNumber());
-        claim.setPatientName(req.getPatientName());
+        claim.setClaimantName(req.getClaimantName());
         claim.setStatus(req.getStatus());
 
 
@@ -51,7 +52,7 @@ public ClaimService(ClaimRepository claimRepository, ClaimItemRepository itemRep
 
     public ClaimResponse getClaim (Long id){
         Claim claim = claimRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Claim not found: " + id));
+                .orElseThrow(() -> new ClaimNotFoundException("Claim with ID: " + id + " not found"));
         return toResponse(claim);
     }
 
@@ -63,7 +64,7 @@ public ClaimService(ClaimRepository claimRepository, ClaimItemRepository itemRep
         return new ClaimResponse(
                 claim.getId(),
                 claim.getPolicyNumber(),
-                claim.getPatientName(),
+                claim.getClaimantName(),
                 claim.getStatus(),
                 claim.getCreatedAt(),
                 items
