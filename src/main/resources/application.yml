@@ -6,9 +6,9 @@ spring:
     compose:
       enabled: false
   datasource:
-    url: jdbc:mysql://localhost:3306/db
-    username: user
-    password: password
+    url: jdbc:mysql://localhost:3306/interview-test
+    username: interview
+    password: app-interview
     driver-class-name: com.mysql.cj.jdbc.Driver
   jpa:
     hibernate:
