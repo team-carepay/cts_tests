@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                   https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="002-sample-data" author="admin">
+        <insert tableName="claim">
+            <column name="id" valueNumeric="1"/>
+            <column name="policy_number" value="POL-999"/>
+            <column name="claimant_name" value="John Doe"/>
+            <column name="status" value="OPEN"/>
+            <column name="created_at" value="2025-01-01 10:00:00"/>
+        </insert>
+
+        <insert tableName="claim_items">
+            <column name="claim_id" valueNumeric="1"/>
+            <column name="description" value="Sample Item 1"/>
+            <column name="amount" valueNumeric="100.00"/>
+            <column name="status" value="PENDING"/>
+            <column name="created_at" value="2025-01-01 10:05:00"/>
+        </insert>
+    </changeSet>
+</databaseChangeLog>

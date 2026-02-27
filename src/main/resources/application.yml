@@ -2,8 +2,11 @@ server:
   port: 5000
 
 spring:
+  docker:
+    compose:
+      enabled: false
   datasource:
-    url: jdbc:mysql://localhost:3307/interview-test
+    url: jdbc:mysql://localhost:3306/interview-test
     username: interview
     password: app-interview
     driver-class-name: com.mysql.cj.jdbc.Driver
@@ -16,5 +19,5 @@ spring:
         format_sql: true
         dialect: org.hibernate.dialect.MySQL8Dialect
   liquibase:
-    enabled: false
+    enabled: true
     change-log: classpath:db/changelog/changelog-master.xml

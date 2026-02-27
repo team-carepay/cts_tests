@@ -8,6 +8,7 @@ import com.carepay.interviewtest2025.service.ClaimService;
 import jakarta.validation.Valid;
 import org.apache.commons.lang3.NotImplementedException;
 import org.springframework.http.HttpStatus;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -18,6 +19,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/claims")
+@Validated
 public class ClaimController {
     private final ClaimService claimService;
 
@@ -34,7 +36,7 @@ public class ClaimController {
     @PostMapping("/{id}/items")
     @ResponseStatus(HttpStatus.CREATED)
     public ClaimItemResponse addItem(@PathVariable Long id, @Valid @RequestBody ClaimItemCreateRequest request) {
-        throw new NotImplementedException();
+        return claimService.addItemToClaim(id, request);
     }
 
     @GetMapping("/{id}")
